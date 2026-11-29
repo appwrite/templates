@@ -23,7 +23,7 @@ return function ($context) {
     try {
         $response = $openai->chat()->create([
             'model' => 'gpt-5.6-terra',
-            'max_completion_tokens' => ($_ENV['OPENAI_MAX_TOKENS'] ?? $_ENV['MAX_TOKENS'] ?? null) ?: 512,
+            'max_completion_tokens' => (int) ($_ENV['OPENAI_MAX_TOKENS'] ?? $_ENV['MAX_TOKENS'] ?? 0) ?: 512,
             'messages' => [
                 ['role' => 'user', 'content' => $context->req->bodyJson['prompt']]
             ],
