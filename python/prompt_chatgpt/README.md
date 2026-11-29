@@ -76,7 +76,7 @@ A unique key used to authenticate with the OpenAI API. Please note that this is 
 
 ### OPENAI_MAX_TOKENS
 
-The maximum number of tokens that the OpenAI response should contain. Be aware that OpenAI models read and write a maximum number of tokens per API call, which varies depending on the model.
+The maximum number of tokens that the OpenAI response should contain. Be aware that OpenAI models read and write a maximum number of tokens per API call, which varies depending on the model. With GPT-5.x models, this limit includes reasoning tokens.
 
 | Question      | Answer                                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------------------------- |
