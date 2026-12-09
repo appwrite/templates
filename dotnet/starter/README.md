@@ -37,7 +37,7 @@ Sample `200` Response:
 
 | Setting           | Value          |
 | ----------------- | -------------- |
-| Runtime           | .NET (6.0)     |
+| Runtime           | .NET (10)      |
 | Entrypoint        | `src/Index.cs` |
 | Permissions       | `any`          |
 | Timeout (Seconds) | 15             |

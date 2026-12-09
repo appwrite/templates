@@ -210,7 +210,7 @@ jobs:
             image: openruntimes/cpp:v4-17
             entrypoint: src/main.cc
           - template: dotnet/starter
-            image: openruntimes/dotnet:v4-6.0
+            image: openruntimes/dotnet:v5-10
             entrypoint: src/Index.cs
           - template: java/starter
             image: openruntimes/java:v4-17.0
