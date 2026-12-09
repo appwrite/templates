@@ -11,6 +11,6 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "mongodb": "^6.6.2"
+    "mongodb": "^7.0.0"
   }
 }
