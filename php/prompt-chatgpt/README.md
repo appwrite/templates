@@ -56,7 +56,7 @@ Response when the model fails to respond.
 
 | Setting           | Value              |
 | ----------------- | ------------------ |
-| Runtime           | PHP (8.0)          |
+| Runtime           | PHP (8.2)          |
 | Entrypoint        | `src/index.php`    |
 | Build Commands    | `composer install` |
 | Permissions       | `any`              |
