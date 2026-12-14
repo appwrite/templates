@@ -213,10 +213,10 @@ jobs:
             image: openruntimes/dotnet:v5-10
             entrypoint: src/Index.cs
           - template: java/starter
-            image: openruntimes/java:v4-17.0
+            image: openruntimes/java:v5-25
             entrypoint: src/Main.java
           - template: kotlin/starter
-            image: openruntimes/kotlin:v4-1.8
+            image: openruntimes/kotlin:v5-2.3
             entrypoint: src/Main.kt
           - template: kotlin/sync-with-meilisearch
             image: openruntimes/kotlin:v4-1.8

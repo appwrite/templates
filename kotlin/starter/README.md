@@ -37,7 +37,7 @@ Sample `200` Response:
 
 | Setting           | Value         |
 | ----------------- | ------------- |
-| Runtime           | Kotlin (1.7)  |
+| Runtime           | Kotlin (2.3)  |
 | Entrypoint        | `src/Main.kt` |
 | Permissions       | `any`         |
 | Timeout (Seconds) | 15            |
