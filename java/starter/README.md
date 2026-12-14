@@ -37,7 +37,7 @@ Sample `200` Response:
 
 | Setting           | Value           |
 | ----------------- | --------------- |
-| Runtime           | Java (17)       |
+| Runtime           | Java (25)       |
 | Entrypoint        | `src/Main.java` |
 | Permissions       | `any`           |
 | Timeout (Seconds) | 15              |
