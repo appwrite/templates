@@ -4,6 +4,7 @@ require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/utils.php');
 
 use Appwrite\Client;
+use Appwrite\Query;
 use Appwrite\Services\Databases;
 use MeiliSearch\Client as MeiliSearch;
 
@@ -32,7 +33,7 @@ return function ($context) {
     $client = new Client();
     $client
         ->setEndpoint($_ENV['APPWRITE_FUNCTION_API_ENDPOINT'])
-        ->setProject($_ENV['APPWRITE_PROJECT_ID'])
+        ->setProject($_ENV['APPWRITE_FUNCTION_PROJECT_ID'])
         ->setKey($context->req->headers['x-appwrite-key'] ?? '');
 
     $databases = new Databases($client);
@@ -44,10 +45,10 @@ return function ($context) {
     $cursor = null;
 
     do {
-        $queries = ['limit' => 100];
+        $queries = [Query::limit(100)];
 
-        if ($cursor) {
-            $queries['cursorAfter'] = $cursor;
+        if ($cursor !== null) {
+            $queries[] = Query::cursorAfter($cursor);
         }
 
         $response = $databases->listDocuments($_ENV['APPWRITE_DATABASE_ID'], $_ENV['APPWRITE_COLLECTION_ID'], $queries);
