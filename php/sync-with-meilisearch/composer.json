@@ -4,6 +4,7 @@
   "require": {
     "php": ">=8.0.0",
     "appwrite/appwrite": "^10.0",
+    "guzzlehttp/guzzle": "^7.9",
     "meilisearch/meilisearch-php": "^1.4"
   },
   "config": {
