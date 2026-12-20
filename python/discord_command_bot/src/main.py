@@ -14,7 +14,7 @@ def main(context):
     )
 
     if not verify_key(
-        context.req.body_bianary,
+        context.req.body_binary.encode(),
         context.req.headers["x-signature-ed25519"],
         context.req.headers["x-signature-timestamp"],
         os.environ["DISCORD_PUBLIC_KEY"],
@@ -26,8 +26,8 @@ def main(context):
 
     interaction = context.req.body
 
-    if (interaction.type == InteractionType.APPLICATION_COMMAND) and (
-        interaction.data.name == "hello"
+    if (interaction["type"] == InteractionType.APPLICATION_COMMAND) and (
+        interaction["data"]["name"] == "hello"
     ):
         context.log("Matched hello command - returning message")
 
