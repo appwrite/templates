@@ -18,7 +18,7 @@ jobs:
       - name: Prepare Node.js
         uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
-          node-version: 18
+          node-version: 26
 
       - name: Run table generator
         run: |
