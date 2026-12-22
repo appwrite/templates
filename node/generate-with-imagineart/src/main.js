@@ -20,17 +20,43 @@ const POLL_TIMEOUT_MS = 9 * 60 * 1000;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function apiRequest(path, apiKey, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
+async function apiRequest(path, apiKey, deadline, options = {}) {
+  const remainingMs = deadline - Date.now();
+  if (remainingMs <= 0) {
+    throw new Error('Timed out waiting for the ImagineArt API');
+  }
 
-  const body = await response.json().catch(() => null);
+  // Bound the whole request, including reading the body, by the same
+  // deadline as the polling loop. Otherwise a stalled connection would
+  // keep the function running past its documented limit.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), remainingMs);
+  let response;
+  let body;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    });
+    body = await response.json().catch((e) => {
+      if (controller.signal.aborted) {
+        throw e;
+      }
+      return null;
+    });
+  } catch (e) {
+    if (controller.signal.aborted) {
+      throw new Error('Timed out waiting for the ImagineArt API');
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!response.ok) {
     const message =
       body?.data?.error || body?.error || body?.message || response.statusText;
@@ -45,24 +71,29 @@ async function generateImage(apiKey, prompt, aspectRatio) {
     input.aspect_ratio = aspectRatio;
   }
 
+  // One deadline covers submitting and polling, so no single stalled
+  // request can push the function past the limit.
+  const deadline = Date.now() + POLL_TIMEOUT_MS;
+
   // Generation is asynchronous: submitting returns 202 with a pending
   // generation, which we then poll until it completes or fails.
-  let generation = await apiRequest('/image/generate', apiKey, {
+  let generation = await apiRequest('/image/generate', apiKey, deadline, {
     method: 'POST',
     body: JSON.stringify({ model: MODEL, input }),
   });
 
-  const deadline = Date.now() + POLL_TIMEOUT_MS;
   while (generation.status === 'pending' || generation.status === 'processing') {
-    if (Date.now() >= deadline) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 0) {
       throw new Error(
         `Timed out waiting for generation ${generation.id} to finish`
       );
     }
-    await sleep(POLL_INTERVAL_MS);
+    await sleep(Math.min(POLL_INTERVAL_MS, remainingMs));
     generation = await apiRequest(
       `/generations/${generation.id}/status`,
-      apiKey
+      apiKey,
+      deadline
     );
   }
 
