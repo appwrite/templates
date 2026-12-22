@@ -1,0 +1,14 @@
+{
+  "description": "",
+  "devDependencies": {
+    "prettier": "^3.2.5"
+  },
+  "keywords": [],
+  "main": "src/main.js",
+  "name": "generate-with-imagineart",
+  "scripts": {
+    "format": "prettier --write ."
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
