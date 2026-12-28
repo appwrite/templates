@@ -24,7 +24,7 @@ export default async ({ req, res }) => {
   }
 
   const voiceId =
-    process.env.ELEVENLABS_VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb";
+    process.env.ELEVENLABS_VOICE_ID ?? "6WwXjDDEMyNmFG95zycZ";
 
   const elevenlabs = new ElevenLabsClient({
     apiKey: process.env.ELEVENLABS_API_KEY,
