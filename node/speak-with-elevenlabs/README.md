@@ -79,12 +79,12 @@ A unique key used to authenticate with the ElevenLabs API. You can find your API
 
 ### ELEVENLABS_VOICE_ID
 
-The ElevenLabs voice ID to use for text-to-speech. Defaults to `JBFqnCBsd6RMkjVDRZzb` (George) when unset.
+The ElevenLabs voice ID to use for text-to-speech. Defaults to `6WwXjDDEMyNmFG95zycZ` (Eldrin) when unset. Eldrin is a Voice Library voice, so using it through the API needs a paid ElevenLabs plan.
 
 | Question      | Answer                                                      |
 | ------------- | ----------------------------------------------------------- |
 | Required      | No                                                          |
-| Sample Value  | `JBFqnCBsd6RMkjVDRZzb`                                       |
+| Sample Value  | `6WwXjDDEMyNmFG95zycZ`                                       |
 | Documentation | [ElevenLabs Voices](https://elevenlabs.io/docs/voices/intro) |
 
 ### APPWRITE_BUCKET_ID
