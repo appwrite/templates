@@ -16,7 +16,7 @@ class GithubService {
     const signature = req.headers['x-hub-signature-256'];
 
     return (
-      typeof signature !== 'string' ||
+      typeof signature === 'string' &&
       (await verify(process.env.GITHUB_WEBHOOK_SECRET, req.bodyBinary, signature))
     );
   }
