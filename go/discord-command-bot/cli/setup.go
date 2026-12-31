@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"strings"
@@ -43,6 +44,14 @@ func main() {
 	}
 
 	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			panic(err)
+		}
+		panic(fmt.Errorf("Failed to register command: %s: %s", resp.Status, strings.TrimSpace(string(body))))
+	}
 
 	fmt.Println("Command registered successfully")
 }
